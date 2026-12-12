@@ -51,7 +51,7 @@ Match peers by business, price tier, customers, geography, channels and capital 
 
 Test the strongest alternative explanation. Inherit historical matters but establish whether resolved, superseded or still active; an old rating is not new evidence. Separately assess stable non-deteriorating fundamentals and operational/financial/delivery support for dividends. Material unknowns do not pass, but missing evidence does not automatically mean poor quality. Confirmed non-seasonal stalling/decline must feed annual cash and distribution scenarios into both price references; cheap downside research values cannot waive the business prerequisite.
 
-## V5.2.2 base case and cash transmission
+## V5.2.5 base case and cash transmission
 After research, weigh supporting and opposing evidence and select the most likely group recurring-earnings and sustainable-cash case: explicit horizon (default six years), stable/improving/declining, whether decline is subjectively more likely than no decline, none/small/large magnitude, causal explanation and dividend implications, with one primary reversal condition. “More than 50%” is a subjective leaning, not a calibrated probability; slow decline can still have a large cumulative effect. This is not a stock-price or single-period revenue prediction.
 
 Supported qualitative inference is valid. Ordinary gaps affect confidence rather than replacing the conclusion with a risk list. Without substantive research or key facts, or after tool failure, state incompleteness rather than invent a direction. Deliver this judgment separately from business and price eligibility.

@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.2.5 · 2026-12-12
+
+Company research and the complete edition now use V5.2.5. The final ledger reconciles cash, debt, project funds and the selected distribution with both price tests. Rotation inherits the selected amounts and checks holding-period entitlements. The optional V2.3 diligence method and historical report identities are preserved.
+
+## 2026-12-10
+
+Routine risk checks stay in the company report. A/B rotation requires an explicit request to assess a switch. A request for company research and targeted diligence delivers the company report and the named investigation.
+
+## 2026-12-07
+
+The complete edition provides company research, A/B rotation and opt-in investment due diligence in one directory. Rotation uses the same company workflow to fill missing reports. Existing rotation and standalone diligence names remain available.
+
+## 2026-12-06
+
+Rotation scenarios now trace events known at the cutoff through next-year group revenue, attributable profit and free cash flow before estimating EPS, dividends and terminal prices. Each company shows the main driver’s contribution to EPS and the affordable dividend. The common rally compares hold and switch wealth twice, at starting and scenario P/Es. Historical returns serve only as a cross-check.
+
+Review updates cover market-level direction, ex-dividend proceeds and net distributions, suspended trading and stale quotes, and the provenance needed to reuse each base report.
+
+Added portfolio elasticity comparison. Install with base research to reuse or complete both reports and compare the upside and protection of rotating the same capital.
+
 ## 5.2.2 correction · 2026-10-18
 
 Default cash payback now uses six attributable annual estimates from normalized historical averages plus operating and capital-project stage adjustments. Negative cash enters coverage and headroom directly. `cash_path` accepts `annual_fcf`; old inputs require explicit `legacy_cash_path`. Reasonable estimates remain valid without additional evidence gates or research calls. Historical packages remain unchanged.

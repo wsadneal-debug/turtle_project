@@ -1,4 +1,4 @@
 interface:
-  display_name: "Turtle Research V5.2.2"
-  short_description: "Business base case, dual price tests and opt-in due diligence"
-  default_prompt: "Use $turtle-skill for V5.2.2 company research, report the operating base case and both price conditions, and ask whether I want extra due diligence."
+  display_name: "Turtle Research · Complete Edition"
+  short_description: "Company research, A/B rotation and investment due diligence"
+  default_prompt: "Use $turtle-skill to research a company, compare my holding with a candidate, or perform the due diligence I request."

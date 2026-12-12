@@ -1,0 +1,4 @@
+interface:
+  display_name: "弹性差换仓研究"
+  short_description: "补齐持仓与候选研究，比较扩弹性时多赚多少、收弹性时少亏多少"
+  default_prompt: "使用 $turtle-elasticity 比较我的持仓 A 和候选 B，自动补齐缺失研究，并给出切换与换回条件。"

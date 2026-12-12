@@ -1,7 +1,22 @@
 # Look-through return: distributable cash, not FCF yield
 Read for full price research; independent reconstruction is the default. Ordinary historical scenarios do not add total cash to every year's capacity. GG is not ROE, earnings yield or total investment return.
 
-## Fix basis and demand
+## Select the final basis before calculating
+Choose the most likely supported distribution, independently of price. Record the choice and reasons. Keep the unused case for comparison. An announced minimum need not be the expected payment.
+
+- `ordinary_dividend_estimate` uses annual ordinary dividends attributable to common shareholders after operating changes and before tax. Explain the reference year, historical amount and adjustment. Exclude specials and buybacks. Tax once, with no further operating haircut or historical capacity cap. First-year attributable FCF limits additional verified cancellation cash. If the dividend exceeds this year's cash, explain funding and duration separately.
+- `qualified_commitment` uses the [funded arrangement](return-commitments.md) within its term. Use only the applicable components and independent retained distributions after deduplication. Show profit-linked conditions and the profit basis. Never convert them into guaranteed fixed payments.
+
+```text
+D_selected = gross_annual_cash
+B_selected = min(qualified_buybacks, max(0, F(1) - D_selected))
+GG_estimate = 100 * (D_selected * (1 - tau) + B_selected) / MV
+GG_plan = 100 * (plan_dividends * (1 - tau) + plan_buybacks) / MV
+```
+Use only the selected GG. Keep original currency and amount, converting once. Without a forecast, label any verified trailing attributable cash reference used for capacity. Distinguish supported zero events from missing financial detail. Missing or withdrawn selected amounts, expired plans or unresolved funding leave the affected return open. Never fall back silently. If no new basis can be chosen, label any verified historical comparison separately.
+
+## Historical reference and event classification
+
 O, D, B_buyback and MV share economic rights, currency and scale. P, shares S and MV are same-date, normally MV=P*S. Bridge share classes separately and state FX as price-currency units per statement-currency unit. Retain original periods/sources; inputs are finite and tau in [0,1].
 D uses actually paid, then-known ordinary cash-dividend events in (valuation date-365 days, valuation date]. Deduplicate/classify per-share d and adjust splits/consolidations:
 ```text
@@ -16,9 +31,9 @@ B_buyback includes executed company purchases with cancellation verified, exclud
 ```text
 B_buyback = min(B_actual_365d, B_latest_complete_calendar_year)
 ```
-Buyback and recurrence windows include both endpoints, unlike the left-open dividend window. Verified failure of recurrence permits zero with actual executions shown separately; missing records are unknown. Issuance and stock splits are not buyback cancellations. For officially verified plans of at least two years with definite amounts/terms, read [Commitment funding](return-commitments.md) first; replace matching components only after eligibility and current/full-term support. Do not choose the highest scenario or overlap executed amounts.
+Buyback and recurrence windows include both endpoints, unlike the left-open dividend window. Verified failure of recurrence permits zero with actual executions shown separately; missing records are unknown. Issuance and stock splits are not buyback cancellations. For officially verified plans of at least two years with definite amounts/terms, read [Commitment funding](return-commitments.md) first; replace matching components only for a selected plan with current and full-term support. Do not choose the highest scenario or overlap executed amounts.
 
-## Shared capacity and tax
+## Historical allocation and tax
 ```text
 D_alloc = min(max(D, 0), max(O, 0))
 O_remaining = max(0, O - D_alloc)
@@ -28,7 +43,7 @@ GG = ShareholderCash_net / MV * 100
 ```
 Ordinary dividends claim gross capacity first; buybacks use the remainder. Tax only dividends: do not free capacity after tax or add unconstrained buybacks/FCF yields. With known essentials and O=0, GG=0; unknown is not zero and no 0/0. Disclose method tax scenarios of 0% for A shares and 20% for Hong Kong, not a claim about the user's actual tax liability. Other markets do not inherit them; unknown tax identity requires explicit gross/net assumptions.
 
-## Recalculate distributions after stalling/decline
+## Downside sensitivity of the historical case only
 Use an operating outlook consistent with absolute valuation, without mechanically translating revenue/FCF decline into dividend cuts. For confirmed non-seasonal material deterioration, independently estimate supported annual capacity and ordinary-dividend/qualified-buyback demand:
 ```text
 O_forward = min(O, max(0, Supported_annual_owner_cash_scenario))

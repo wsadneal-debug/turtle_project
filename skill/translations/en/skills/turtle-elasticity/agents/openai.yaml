@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portfolio Elasticity Comparison"
+  short_description: "Compare upside participation and downside protection"
+  default_prompt: "Use $turtle-elasticity to compare holding A with candidate B, complete any missing research, and identify switch and reversal conditions."

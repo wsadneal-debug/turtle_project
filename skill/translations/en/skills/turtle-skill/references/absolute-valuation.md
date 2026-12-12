@@ -9,9 +9,19 @@ E is parent equity and N minority equity; E>0. Missing N can be zero only if sam
 alpha = E / (E + max(N, 0))
 FCF_ordinary = (OCF - Capex) * alpha
 FCF_conservative = (OCF - Capex - Lease_cash_not_already_deducted) * alpha
-K = (C + A - B_debt) * alpha
+K_report = (C + A - B_debt) * alpha
 ```
 0<alpha<=1 is an equity proxy, not legal ownership/upstream availability. Use period-matched alpha for annual FCF and cash. Do not reattribute parent FCF; directly attributable cash is a disclosed variant without duplicate reduction. K may be negative. Capex is positive cash spending; bridge ordinary/conservative FCF deductions. Read [Compatibility](compatibility.md) only when explicitly selecting special heavy-asset smoothing.
+
+## Reconcile opening balances with actual future payments
+Identify the original balance, report date and excluded components. Deduct only incremental restrictions that were included, taking account of matched debt. Bridge known cash movements through the cutoff, including dividends paid after the snapshot. Never repeat a movement already reflected in balances or future cash. Label incomplete bridges.
+
+```text
+K = K_report + GroupOverlap * alpha + MatchedParentCash + ParentMovement
+```
+- GroupOverlap is the portion of group debt already deducted at the snapshot whose principal payments also reduce the adopted six-year cash flows. Use the same date and currency. Cite the amount or explain the estimate, capped at original debt. Remove it from debt once, keeping actual payments in the path. If unresolved, leave the adjustment out and explain sensitivity.
+- MatchedParentCash restores only the attributable portion of separately verified, previously excluded project funds whose matching outlay reduces the path. Keep each payment unique. Neither adjustment adds dividend capacity. ParentMovement is the signed attributable bridge. Rebuild from K_report on revision or withdrawal.
+- Estimate six consecutive 12-month periods. Retain normal working capital and estimate changes from sales and turnover. Avoid perpetuating releases or removing all changes. Preserve unpaid installments after commissioning. Keep maintenance, leases, cash tax and interest once. Avoid repeat add-backs of noncash charges and repeat deductions of dividends or minority interests.
 
 ## Default: normalized historical average plus operating adjustments
 Prefer 7–15 comparable complete years; this neither proves two cycles nor creates a missing-data gate. Retain negative history, normalize major nonrecurring effects and take the arithmetic mean. Where scale changed materially, average cash/investment rates and apply them to current sustainable scale. Disclose the actual window, original figures, major adjustments and limitations; reasonable estimates do not require transaction-by-transaction proof.

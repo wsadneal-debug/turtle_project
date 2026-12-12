@@ -2,46 +2,35 @@
 
 面向 A 股与港股研究的企业分析方法、风险新闻工具和项目架构文档。
 
-当前公开内容包括 **龟龟skill 5.2.2（中文 / English）**、风险新闻工具源码，以及数据同步、计算、评分、扫描和回测等模块的设计说明。仓库并未包含架构文档所描述的全部运行系统；各部分的使用方式与完成状态见下文。
+当前公开内容包括 **龟龟skill 5.2.5（中文 / English）**、风险新闻工具源码，以及数据同步、计算、评分、扫描和回测等模块的设计说明。仓库并未包含架构文档所描述的全部运行系统；各部分的使用方式与完成状态见下文。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
-| 使用中文 Skill 分析企业 | [中文说明](skill/README.md) · [中文 ZIP](skill/turtle-skill-v5.2.2-zh-CN.zip) |
-| Use the English analysis Skill | [English guide](skill/translations/en/README.md) · [English ZIP](skill/turtle-skill-v5.2.2-en.zip) |
+| 使用中文 Skill 分析企业 | [中文说明](skill/README.md) · [中文 ZIP](skill/turtle-complete-v5.2.5-zh-CN.zip) |
+| Use the English analysis Skill | [English guide](skill/translations/en/README.md) · [English ZIP](skill/turtle-complete-v5.2.5-en.zip) |
 | 查看分析方法本体 | [中文入口](skill/skills/turtle-skill/SKILL.md) · [English entry](skill/translations/en/skills/turtle-skill/SKILL.md) |
 | 了解风险新闻工具 | [模块说明](hk-risk-news/README.md) · [核心源码](hk-risk-news/core/) |
 | 阅读整体架构和模块设计 | [文档索引](prompts/README.md) · [总架构](prompts/ARCHITECTURE_PROMPT.md) |
 
-## 龟龟skill 5.2.2
+## 龟龟skill 5.2.5
 
-先研究经营，再判断价格。基础研究采用六个经营问题与一次价格后裁决，选定最可能的经营基准；现金回本默认采用正常化历史平均＋经营及资本项目阶段调整，六年归母现金直接入算，保留负现金。合理估计须披露依据与限制，账面权益代理不等于法律持股或可上划现金。
-
-另附可单独安装的 `turtle-due-diligence`（尽调方法V2.3），包含十方向60题、质询、三种情景及五项裁决。额外尽调默认关闭，用户明确启用后执行。宿主支持且用户授权时可派有限子代理处理决定性缺口，由主模型综合；无需固定模型、私有数据库或付费数据接口。
-
-### 安装与使用
-
-选择一种语言，解压后将所需完整Skill目录放入宿主支持的位置，保留references和scripts，不要只复制SKILL.md。完整套件含基础研究与可选尽调；只需要尽调时也可选独立包。
+下载一种语言的**完整版**，解压后把整个 `turtle-skill/` 放入宿主的 Skill 目录，保留参考文件和计算脚本。已有同语言旧版时，用新目录完整替换旧目录。可使用公开资料或附件，单模型即可开展研究。只有宿主支持且用户授权时才派有限子代理。
 
 | 安装包 | 中文 | English |
 |---|---|---|
-| 基础研究＋可选尽调 | [下载](skill/turtle-skill-v5.2.2-zh-CN.zip) | [Download](skill/turtle-skill-v5.2.2-en.zip) |
-| 独立尽调 | [下载](skill/turtle-due-diligence-v5.2.2-zh-CN.zip) | [Download](skill/turtle-due-diligence-v5.2.2-en.zip) |
+| 完整版，一个入口包含以下三种研究 | [下载](skill/turtle-complete-v5.2.5-zh-CN.zip) | [Download](skill/turtle-complete-v5.2.5-en.zip) |
+| 套件，含完整版、换仓兼容入口与独立尽调 | [下载](skill/turtle-skill-v5.2.5-zh-CN.zip) | [Download](skill/turtle-skill-v5.2.5-en.zip) |
+| 只安装投资尽调 | [下载](skill/turtle-due-diligence-v5.2.5-zh-CN.zip) | [Download](skill/turtle-due-diligence-v5.2.5-en.zip) |
 
-示例：
-
-> 使用 turtle-skill 分析指定企业，注明截止日和来源；本次启用 turtle-due-diligence 完整尽调。允许在明确预算内派子代理查证细分问题，主模型综合。正文先给结论，完整问答和计算留在附录。
-
-只研究附件可明确“不联网”；不启用尽调也可独立完成基础研究。Skill不自带数据、模型额度或交易权限。双语入口同名，避免重复安装。
+- **个股分析**先选经营基准，再核算六年现金回本与穿透回报。5.2.5 用同一份底稿记录实际采用的现金、债务、分红或承诺，处理重复扣减和期后付款。公开算例见[计算器说明](skill/skills/turtle-skill/references/calculator.md)。
+- **弹性差换仓**在明确考虑从持仓 A 换到候选 B 时启动。先复用或补齐两家研究，再用相同本金比较反弹收益、下跌保护和换仓代价。共同反弹分别按起始与情景市盈率计算，区分经营和估值的影响。
+- **投资尽调**按要求核查指定事项，或运行 V2.3 十方向 60 题完整尽调。常规分析中顺带核对的风险写入个股报告。
 
 ### 版本与验证
 
-当前基础方法/包版本 **5.2.2（2026-10-18修正）**，尽调方法 **2.3**。详见[中文变更记录](skill/CHANGELOG.md)及[English changelog](skill/translations/en/CHANGELOG.md)。旧0.4.0 ZIP保留作历史存档。
-
-完整语言套件各35文件，独立尽调各15文件。离线Skill测试105项通过、2项历史归档缺失跳过；检查双语公式、四份脚本、引用、自包含解压运行和ZIP源码一致性。真实合成案例测试覆盖阶段付款、归属与负现金；完整公开资料试跑仍存在营运资金正常化、项目付款解释和口径审阅问题，不能将技术完成当作结论正确或收益保证。
-
-本次发布仅包含方法、脚本、公开说明和合成算例，已检查新增文件及ZIP内容；未上传公司研究底稿、数据库、模型日志、账户凭据、本机路径或会话标识。此检查不声称清理了仓库所有历史提交。旧数值接口需显式使用 `legacy_cash_path`，默认 `cash_path` 接受六年 `annual_fcf`。
+见[中文更新记录](skill/CHANGELOG.md)及[English changelog](skill/translations/en/CHANGELOG.md)。保留 5.2.2 和 0.4.0 历史下载。新版离线验证覆盖双语公式、独立解压运行、合成算例及源码与安装包一致性。旧版公开材料试跑中曾出现营运资金和项目付款解释不足。新版未做真实企业跨宿主复测，使用时需核实原件、归属和分配假设。
 
 ## 风险新闻工具
 
@@ -85,7 +74,7 @@ git clone --branch 龟龟skill https://github.com/wsadneal-debug/turtle_project.
 cd turtle_project
 ```
 
-上述分支包含 5.2.2 双语 Skill 和本说明。只使用 Skill 时，直接下载上方对应语言的 ZIP 即可，无需安装新闻工具的 Python 依赖。
+上述分支包含 5.2.5 双语 Skill 和本说明。只使用 Skill 时，直接下载上方对应语言的 ZIP 即可，无需安装新闻工具的 Python 依赖。
 
 ## 维护与许可说明
 
@@ -93,4 +82,4 @@ cd turtle_project
 
 旧版仓库说明标注 MIT，但当前文件树未提供对应的 `LICENSE` 正文；Skill 包也保留了许可由所有者决定的说明。本次更新不新增或变更许可授权，具体授权范围仍需由所有者明确。
 
-文档更新日期：2026-10-18。
+文档更新日期：2026-12-12。
